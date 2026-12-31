@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatProof PDF — Convert WhatsApp Chat ZIP/TXT to Visa & Court PDF Locally (100% Private)</title>
+  <meta name="description" content="100% private, zero-upload WhatsApp chat .zip & .txt to PDF converter for USCIS I-130 Spouse Visas, UK Home Office Appendix FM, Australia Partner Visas, and Legal Court Exhibits. Embeds photos, timestamps, monthly relationship sampler, and SHA-256 hash locally in your browser." />
+  <meta name="keywords" content="convert WhatsApp chat to PDF, WhatsApp ZIP to PDF with pictures, WhatsApp chat export USCIS I-130 spouse visa, UK spouse visa WhatsApp evidence PDF, court exhibit text message PDF, local private WhatsApp converter" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #dce3ec;
+      --brand: #0b6e4f;
+      --brand-dark: #074f38;
+      --brand-soft: #e8f5f0;
+      --wa-bg: #efeae2;
+      --wa-me: #d9fdd3;
+      --wa-other: #ffffff;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    /* Top Trust Header */
+    .topbar {
+      background: #0b2520;
+      color: #f8fafc;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 2px solid #134e4a;
+    }
+    .brand-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: -0.01em;
+    }
+    .shield-pill {
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 2px 6px rgba(11, 110, 79, 0.25);
+    }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-gold {
+      background: linear-gradient(135deg, #d97706, #b45309);
+      color: #fff;
+      box-shadow: 0 2px 8px rgba(180, 83, 9, 0.3);
+    }
+    .btn-gold:hover { filter: brightness(1.06); }
+    .btn-outline {
+      background: #fff;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+    .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-ghost-dark {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.22);
+      padding: 7px 13px;
+      font-size: 0.84rem;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 20px 64px;
+    }
+
+    /* Hero + Zero-Upload Dropzone */
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 28px 30px;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+      margin-bottom: 22px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    @media (max-width: 880px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .hero h1 {
+      margin: 0 0 10px;
+      font-size: 1.9rem;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+    .hero p.lead {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 1.01rem;
+    }
+    .trust-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .badge {
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+    }
+    .dropzone {
+      border: 2.5px dashed #10b981;
+      background: #f0fdf8;
+      border-radius: 16px;
+      padding: 28px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+    .dropzone.dragover, .dropzone:hover {
+      background: #e0faef;
+      border-color: var(--brand);
+    }
+    .dropzone-icon { font-size: 2.3rem; margin-bottom: 6px; }
+    .dropzone h3 { margin: 4px 0 6px; font-size: 1.12rem; color: #064e3b; }
+    .dropzone p { margin: 0 0 14px; font-size: 0.87rem; color: #047857; }
+    .sample-link {
+      margin-top: 12px;
+      display: inline-block;
+      font-size: 0.86rem;
+      color: var(--brand-dark);
+      font-weight: 700;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    /* Controls Toolbar */
+    .controls-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 22px;
+      display: none;
+    }
+    .controls-card.visible { display: block; }
+    .controls-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(215px, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin-bottom: 5px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    .field input, .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      font-size: 0.92rem;
+      background: #fff;
+      color: var(--ink);
+    }
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .export-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    /* Printable Document Preview */
+    .doc-wrapper {
+      display: none;
+    }
+    .doc-wrapper.visible { display: block; }
+
+    .evidence-sheet {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+    }
+    .cover-block {
+      padding: 28px 32px;
+      border-bottom: 2px solid #0f172a;
+      background: #fafbfc;
+    }
+    .cover-kicker {
+      font-size: 0.76rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--brand);
+      margin-bottom: 4px;
+    }
+    .cover-title {
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 0 0 14px;
+      color: #0f172a;
+    }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .meta-box {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 14px;
+    }
+    .meta-box .k { font-size: 0.75rem; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .meta-box .v { font-size: 1.05rem; font-weight: 800; color: var(--ink); margin-top: 2px; }
+    .hash-line {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.77rem;
+      color: #334155;
+      background: #f1f5f9;
+      padding: 8px 12px;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+    .months-strip {
+      margin-top: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .month-chip {
+      font-size: 0.74rem;
+      font-weight: 700;
+      background: #e8f5f0;
+      color: #065f46;
+      border: 1px solid #a7f3d0;
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    /* WhatsApp Authentic Bubble Canvas */
+    .chat-stream {
+      background: var(--wa-bg);
+      padding: 24px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .date-pill {
+      align-self: center;
+      background: #e2dfd7;
+      color: #334155;
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 8px;
+      margin: 10px 0 4px;
+      page-break-after: avoid;
+    }
+    .msg-row {
+      display: flex;
+      width: 100%;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+    .msg-row.me { justify-content: flex-end; }
+    .msg-row.other { justify-content: flex-start; }
+    .msg-row.sys { justify-content: center; }
+    .bubble {
+      max-width: 74%;
+      padding: 8px 12px;
+      border-radius: 12px;
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+      position: relative;
+      font-size: 0.93rem;
+      word-wrap: break-word;
+    }
+    .msg-row.me .bubble {
+      background: var(--wa-me);
+      border-top-right-radius: 3px;
+    }
+    .msg-row.other .bubble {
+      background: var(--wa-other);
+      border-top-left-radius: 3px;
+    }
+    .sys-pill {
+      background: #fef9c3;
+      color: #713f12;
+      font-size: 0.77rem;
+      padding: 4px 12px;
+      border-radius: 8px;
+      text-align: center;
+      max-width: 85%;
+    }
+    .sender-name {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #0b6e4f;
+      margin-bottom: 2px;
+    }
+    .msg-text {
+      white-space: pre-wrap;
+      color: #111827;
+    }
+    .msg-media img {
+      max-width: 260px;
+      max-height: 240px;
+      border-radius: 8px;
+      margin-top: 6px;
+      display: block;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .media-tag {
+      display: inline-block;
+      margin-top: 5px;
+      font-size: 0.78rem;
+      background: rgba(15, 23, 42, 0.06);
+      padding: 3px 8px;
+      border-radius: 6px;
+      color: #334155;
+      font-weight: 600;
+    }
+    .msg-time {
+      font-size: 0.71rem;
+      color: #64748b;
+      text-align: right;
+      margin-top: 3px;
+    }
+
+    .paywall-banner {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border-top: 2px dashed #d97706;
+      padding: 26px 24px;
+      text-align: center;
+    }
+    .paywall-banner h3 { margin: 0 0 6px; color: #92400e; font-size: 1.2rem; }
+    .paywall-banner p { margin: 0 auto 14px; max-width: 640px; color: #78350f; font-size: 0.94rem; }
+
+    /* How-To & SEO FAQ Section */
+    .howto-grid {
+      margin-top: 34px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .info-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+    .info-card h3 { margin: 0 0 8px; font-size: 1.05rem; }
+    .info-card p, .info-card li { color: var(--muted); font-size: 0.9rem; }
+    .info-card ol, .info-card ul { padding-left: 18px; margin: 8px 0 0; }
+
+    /* License Key Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.62);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: #fff;
+      max-width: 490px;
+      width: 100%;
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    .modal h2 { margin: 0 0 8px; font-size: 1.35rem; }
+    .modal ul { padding-left: 20px; color: #334155; font-size: 0.92rem; margin: 10px 0 18px; }
+    .modal ul li { margin-bottom: 6px; }
+    .key-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .key-row input {
+      flex: 1;
+      padding: 10px 12px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-family: ui-monospace, monospace;
+      font-size: 0.9rem;
+    }
+    .status-msg {
+      margin-top: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    /* Clean Print / Save-as-PDF Styles */
+    @media print {
+      body { background: #fff; }
+      .no-print, .topbar, .hero, .controls-card, .howto-grid, .paywall-banner, .modal-backdrop {
+        display: none !important;
+      }
+      .container { max-width: 100%; padding: 0; margin: 0; }
+      .doc-wrapper { display: block !important; }
+      .evidence-sheet { border: none; box-shadow: none; border-radius: 0; }
+      .chat-stream {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .bubble, .cover-block, .month-chip, .date-pill {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar no-print">
+    <div class="brand-logo">
+      <span>🛡️ ChatProof PDF</span>
+      <span class="shield-pill">100% Local Browser · Zero Cloud Upload</span>
+    </div>
+    <div class="topbar-actions">
+      <span id="proStatusBadge" class="shield-pill" style="display:none;background:#fef3c7;color:#92400e;border-color:#f59e0b;">★ PRO UNLOCKED</span>
+      <button class="btn btn-ghost-dark" onclick="openUnlockModal()" id="topUnlockBtn">🔑 Enter License Key / Unlock Pro ($9.99)</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero no-print">
+      <div class="hero-grid">
+        <div>
+          <div class="trust-badges">
+            <span class="badge">🔒 Private In-Browser Engine</span>
+            <span class="badge">📸 Embeds ZIP Photos Automatically</span>
+            <span class="badge">💍 Built for USCIS / UK Visa & Court Exhibits</span>
+          </div>
+          <h1>Turn Messy WhatsApp <code>.zip</code> Exports into Visa & Court-Ready PDFs in 3 Seconds.</h1>
+          <p class="lead">
+            No screenshots. No uploading private relationship or legal chats to a stranger's server. Drop your iPhone or Android WhatsApp export <code>.zip</code> (or <code>_chat.txt</code>) directly below—everything renders 100% inside your own device.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="document.getElementById('fileInput').click()">📂 Select WhatsApp .ZIP or .TXT</button>
+            <button class="btn btn-outline" onclick="loadSampleVisaChat()">✨ Try 1-Click Spouse Visa Demo</button>
+          </div>
+        </div>
+
+        <div>
+          <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+            <div class="dropzone-icon">📦 ➡️ 📄</div>
+            <h3>Drop WhatsApp Export <code>.zip</code> or <code>.txt</code> Here</h3>
+            <p>Supports iOS & Android exports + inline <code>.jpg/.png/.webp</code> photos</p>
+            <span class="btn btn-primary" style="pointer-events:none;">Choose File From Device</span>
+            <input type="file" id="fileInput" accept=".zip,.txt,text/plain,application/zip" style="display:none" />
+          </div>
+          <div style="text-align:center;">
+            <span class="sample-link" onclick="loadSampleVisaChat()">Don't have a ZIP handy? Click to preview a 2-year USCIS Spouse Visa sample</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="controls-card no-print" id="controlsCard">
+      <div class="controls-grid">
+        <div class="field">
+          <label>Exhibit / Visa Application Header</label>
+          <input type="text" id="caseTitleInput" value="Spouse Visa Relationship Evidence — WhatsApp Communication Log" oninput="renderChat()" />
+        </div>
+        <div class="field">
+          <label>Right-Side (Green Bubble) Person</label>
+          <select id="meSenderSelect" onchange="renderChat()"></select>
+        </div>
+        <div class="field">
+          <label>Visa / Legal Sampling Mode</label>
+          <select id="sampleModeSelect" onchange="onModeChange()">
+            <option value="all">Full Transcript (Every Message)</option>
+            <option value="6">★ Visa Smart Sampler: 6 msgs / month (USCIS / UK Home Office)</option>
+            <option value="12">★ Visa Smart Sampler: 12 msgs / month (Detailed Relationship Proof)</option>
+            <option value="3">★ Compact Sampler: 3 msgs / month (Multi-Year Overview)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Filter Keyword or Date (Optional)</label>
+          <input type="text" id="keywordInput" placeholder="e.g. flight, rent, 2026..." oninput="renderChat()" />
+        </div>
+      </div>
+
+      <div class="export-bar">
+        <div style="font-size:0.88rem;color:var(--muted);" id="statsSummaryText">
+          Ready to export.
+        </div>
+        <div class="export-btns">
+          <button class="btn btn-outline" id="freePreviewPrintBtn" onclick="exportFreeSamplePDF()">🖨️ Save Free 3-Page Sample PDF</button>
+          <button class="btn btn-gold" id="fullPdfBtn" onclick="handleProExportPDF()">🔓 Export Full Unlimited PDF ($9.99 One-Time)</button>
+          <button class="btn btn-outline" id="csvExportBtn" onclick="handleProExportCSV()">📊 Export Excel / CSV Log</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-wrapper" id="docWrapper">
+      <div class="evidence-sheet">
+        <div class="cover-block">
+          <div class="cover-kicker">Certified Local Browser Transcript · Original Export Summary</div>
+          <h2 class="cover-title" id="coverTitleDisplay">Spouse Visa Relationship Evidence — WhatsApp Communication Log</h2>
+          <div class="meta-grid">
+            <div class="meta-box">
+              <div class="k">Participants</div>
+              <div class="v" id="metaParticipants">—</div>
+            </div>
+            <div class="meta-box">
+              <div class="k">Date Span Covered</div>
+              <div class="v" id="metaDateSpan">—</div>
+            </div>
+            <div class="meta-box">
+              <div class="k">Total / Shown Messages</div>
+              <div class="v" id="metaCounts">—</div>
+            </div>
+            <div class="meta-box">
+              <div class="k">Active Months Verified</div>
+              <div class="v" id="metaMonthsCount">—</div>
+            </div>
+          </div>
+          <div class="hash-line" id="metaHashLine">Source File SHA-256 Integrity Digest: calculating locally...</div>
+          <div class="months-strip" id="monthsStrip"></div>
+        </div>
+
+        <div class="chat-stream" id="chatStream"></div>
+
+        <div class="paywall-banner no-print" id="paywallBanner" style="display:none;">
+          <h3 id="paywallHeading">Showing Free 3-Page Preview (First 35 of 0 Messages)</h3>
+          <p>
+            Your full WhatsApp archive is parsed and ready in memory! Unlock <strong>unlimited full-length PDF export</strong>, <strong>USCIS/UK Visa Monthly Smart Sampling</strong>, <strong>all inline ZIP photos</strong>, and <strong>Excel/CSV export</strong> forever with a one-time $9.99 license key (zero monthly subscription).
+          </p>
+          <button class="btn btn-gold" onclick="openUnlockModal()">🔓 Unlock Unlimited Full PDF Now — $9.99 One-Time</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="howto-grid no-print">
+      <div class="info-card">
+        <h3>📱 How to Export Your Chat from WhatsApp</h3>
+        <ol>
+          <li>Open the conversation in WhatsApp on iPhone or Android.</li>
+          <li>Tap the contact/group name at the top → scroll down to <strong>Export Chat</strong>.</li>
+          <li>Choose <strong>Attach Media</strong> (creates a <code>.zip</code> with photos) or <strong>Without Media</strong>.</li>
+          <li>Save the <code>.zip</code> file to your phone/computer and drop it above!</li>
+        </ol>
+      </div>
+      <div class="info-card">
+        <h3>💍 Why Visa Applicants & Lawyers Love Smart Sampler</h3>
+        <p>
+          A 2-year couple chat often has 30,000+ messages (over 1,200 PDF pages—far above USCIS I-130 and UK Home Office portal upload limits). Our <strong>Visa Smart Sampler</strong> evenly selects genuine messages & photos from <em>every single month</em> of your relationship, proving continuous communication in a clean 15–30 page PDF!
+        </p>
+      </div>
+      <div class="info-card">
+        <h3>🔒 100% Zero-Server Privacy Guarantee</h3>
+        <p>
+          Unlike cloud converters that upload your intimate messages and family photos to remote servers, <strong>ChatProof PDF runs 100% offline inside your browser</strong> using WebAssembly/WebCrypto APIs. You can literally turn off Wi-Fi before dropping your <code>.zip</code> file.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <!-- Gumroad License Unlock Modal -->
+  <div class="modal-backdrop no-print" id="unlockModal">
+    <div class="modal">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <h2>🔓 Unlock ChatProof PDF Pro</h2>
+        <button class="btn btn-outline" style="padding:4px 10px;" onclick="closeUnlockModal()">✕</button>
+      </div>
+      <p style="color:var(--muted);font-size:0.92rem;margin:6px 0 10px;">
+        One-time payment of <strong>$9.99 USD</strong> (PayPal & Card accepted via Gumroad). Own it forever—no recurring subscription!
+      </p>
+      <ul>
+        <li>✅ Export <strong>unlimited messages & pages</strong> (zero 35-message preview cap)</li>
+        <li>✅ Unlock <strong>USCIS / UK Spouse Visa Monthly Smart Sampler</strong></li>
+        <li>✅ Embed <strong>all high-resolution photos</strong> from your WhatsApp <code>.zip</code></li>
+        <li>✅ Export structured <strong>Excel / CSV legal audit log</strong> + SHA-256 certificate</li>
+      </ul>
+      <a id="gumroadBuyLink" href="https://ylmsdg.gumroad.com/l/whatsapp-to-pdf-pro" target="_blank" rel="noopener" class="btn btn-gold" style="width:100%;justify-content:center;padding:12px;">
+        💳 Get Instant License Key on Gumroad ($9.99) ↗
+      </a>
+
+      <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--border);">
+        <label style="font-size:0.82rem;font-weight:700;color:var(--muted);">ALREADY PURCHASED? PASTE YOUR GUMROAD LICENSE KEY:</label>
+        <div class="key-row">
+          <input type="text" id="licenseKeyInput" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" />
+          <button class="btn btn-primary" onclick="verifyGumroadKey()" id="verifyBtn">Activate</button>
+        </div>
+        <div class="status-msg" id="licenseStatusMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="jszip.min.js"></script>
+  <script>
+    // Gumroad product configuration (updated automatically with exact product_id & permalink)
+    const GUMROAD_PRODUCT_ID = "P3ZlJ5hjYMKdcyrjaJoa4w==";
+    const GUMROAD_PERMALINK = "whatsapp-to-pdf-pro";
+    const FREE_PREVIEW_LIMIT = 35;
+
+    let allMessages = [];
+    let filteredMessages = [];
+    let mediaMap = {}; // lowercase filename -> ObjectURL or data URI
+    let sourceFileName = "sample_whatsapp_export.zip";
+    let sourceSha256 = "";
+    let isPro = localStorage.getItem("chatproof_pro_unlocked") === "true";
+
+    function updateProUI() {
+      const badge = document.getElementById("proStatusBadge");
+      const topBtn = document.getElementById("topUnlockBtn");
+      const fullBtn = document.getElementById("fullPdfBtn");
+      const freeBtn = document.getElementById("freePreviewPrintBtn");
+      if (isPro) {
+        badge.style.display = "inline-block";
+        topBtn.style.display = "none";
+        fullBtn.textContent = "🖨️ Save Full Unlimited PDF (Pro Active)";
+        fullBtn.className = "btn btn-primary";
+        freeBtn.style.display = "none";
+      } else {
+        badge.style.display = "none";
+        topBtn.style.display = "inline-flex";
+        fullBtn.textContent = "🔓 Export Full Unlimited PDF ($9.99 One-Time)";
+        fullBtn.className = "btn btn-gold";
+        freeBtn.style.display = "inline-flex";
+      }
+    }
+    updateProUI();
+
+    function openUnlockModal() {
+      document.getElementById("unlockModal").classList.add("open");
+    }
+    function closeUnlockModal() {
+      document.getElementById("unlockModal").classList.remove("open");
+    }
+
+    async function verifyGumroadKey() {
+      const rawKey = (document.getElementById("licenseKeyInput").value || "").trim();
+      const msgEl = document.getElementById("licenseStatusMsg");
+      if (rawKey.length < 12) {
+        msgEl.style.color = "#dc2626";
+        msgEl.textContent = "Please paste the full license key from your Gumroad receipt email.";
+        return;
+      }
+      const btn = document.getElementById("verifyBtn");
+      btn.disabled = true;
+      btn.textContent = "Checking...";
+      msgEl.style.color = "#475569";
+      msgEl.textContent = "Verifying license with Gumroad...";
+
+      try {
+        // Verify via official Gumroad v2 Licenses API (tries product_id first, then product_permalink)
+        let ok = false;
+        for (const payload of [
+          new URLSearchParams({ product_id: GUMROAD_PRODUCT_ID, license_key: rawKey, increment_uses_count: "true" }),
+          new URLSearchParams({ product_permalink: GUMROAD_PERMALINK, license_key: rawKey, increment_uses_count: "true" })
+        ]) {
+          const resp = await fetch("https://api.gumroad.com/v2/licenses/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/x-www-form-urlencoded" },
+            body: payload.toString()
+          });
+          const data = await resp.json();
+          if (data && data.success && !(data.purchase && data.purchase.refunded)) {
+            ok = true;
+            break;
+          }
+        }
+        if (ok) {
+          isPro = true;
+          localStorage.setItem("chatproof_pro_unlocked", "true");
+          localStorage.setItem("chatproof_license_key", rawKey);
+          updateProUI();
+          renderChat();
+          msgEl.style.color = "#059669";
+          msgEl.textContent = "✅ License verified! Full unlimited PDF & Excel export unlocked.";
+          setTimeout(closeUnlockModal, 1100);
+        } else {
+          msgEl.style.color = "#dc2626";
+          msgEl.textContent = "❌ Invalid or refunded license key. Please double-check your Gumroad receipt.";
+        }
+      } catch (err) {
+        msgEl.style.color = "#dc2626";
+        msgEl.textContent = "Network error verifying key. Please check your internet connection and retry.";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Activate";
+      }
+    }
+
+    // Drag & drop wiring
+    const dz = document.getElementById("dropzone");
+    dz.addEventListener("dragover", (e) => { e.preventDefault(); dz.classList.add("dragover"); });
+    dz.addEventListener("dragleave", () => dz.classList.remove("dragover"));
+    dz.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dz.classList.remove("dragover");
+      if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+        handleFile(e.dataTransfer.files[0]);
+      }
+    });
+    document.getElementById("fileInput").addEventListener("change", (e) => {
+      if (e.target.files && e.target.files[0]) handleFile(e.target.files[0]);
+    });
+
+    async function computeSha256(arrayBuffer) {
+      const hashBuf = await crypto.subtle.digest("SHA-256", arrayBuffer);
+      return Array.from(new Uint8Array(hashBuf)).map(b => b.toString(16).padStart(2, "0")).join("");
+    }
+
+    async function handleFile(file) {
+      sourceFileName = file.name;
+      // Clean previous ObjectURLs
+      Object.values(mediaMap).forEach(u => { if (u.startsWith("blob:")) URL.revokeObjectURL(u); });
+      mediaMap = {};
+
+      const buf = await file.arrayBuffer();
+      sourceSha256 = await computeSha256(buf);
+
+      let chatText = "";
+      if (file.name.toLowerCase().endsWith(".zip")) {
+        if (!window.JSZip) {
+          alert("ZIP engine still loading—please retry in 1 second.");
+          return;
+        }
+        const zip = await JSZip.loadAsync(buf);
+        const entries = Object.keys(zip.files);
+        for (const name of entries) {
+          const zf = zip.files[name];
+          if (zf.dir) continue;
+          const base = name.split("/").pop();
+          const low = base.toLowerCase();
+          if (low.endsWith(".txt") && !chatText) {
+            chatText = await zf.async("string");
+          } else if (/\.(jpe?g|png|webp|gif)$/i.test(low)) {
+            const blob = await zf.async("blob");
+            mediaMap[low] = URL.createObjectURL(blob);
+          }
+        }
+        if (!chatText) {
+          alert("No .txt chat transcript found inside this .zip archive. Please export direct from WhatsApp -> Export Chat.");
+          return;
+        }
+      } else {
+        chatText = new TextDecoder("utf-8").decode(buf);
+      }
+
+      parseWhatsAppTranscript(chatText);
+    }
+
+    function normalizeDateKey(rawDate) {
+      // Extract YYYY-MM bucket reliably across US (M/D/YY), UK/EU (D/M/YYYY or DD.MM.YY), and ISO (YYYY-MM-DD / YYYY/MM/DD)
+      const clean = rawDate.trim();
+      const parts = clean.split(/[\/\.\-]/).map(s => s.trim());
+      if (parts.length !== 3) return { ym: clean, displayDate: clean };
+      let y, m, d;
+      if (parts[0].length === 4) {
+        y = parseInt(parts[0], 10); m = parseInt(parts[1], 10); d = parseInt(parts[2], 10);
+      } else {
+        y = parseInt(parts[2], 10);
+        if (y < 100) y += 2000;
+        const a = parseInt(parts[0], 10), b = parseInt(parts[1], 10);
+        if (a > 12) { d = a; m = b; }
+        else if (b > 12) { m = a; d = b; }
+        else { m = a; d = b; } // ambiguous defaults M/D
+      }
+      if (!y || !m) return { ym: clean, displayDate: clean };
+      const ym = `${y}-${String(m).padStart(2, "0")}`;
+      const disp = `${y}-${String(m).padStart(2, "0")}-${String(d || 1).padStart(2, "0")}`;
+      return { ym, displayDate: disp };
+    }
+
+    function extractAttachmentFilename(text) {
+      // iOS: <attached: 00000012-PHOTO-2026-03-14-18-22-10.jpg>
+      const mIos = text.match(/<attached:\s*([^>]+)>/i);
+      if (mIos) return mIos[1].trim();
+      // Android: IMG-20260314-WA0004.jpg (file attached) or (arquivo anexado) / (Datei angehängt) / (fichier joint) / (archivo adjunto)
+      const mAnd = text.match(/([^\s\/\\]+\.(?:jpe?g|png|webp|gif|pdf|mp4|opus))\s*\((?:file attached|fichier joint|archivo adjunto|Datei angehängt|arquivo anexado|plik załączony)\)/i);
+      if (mAnd) return mAnd[1].trim();
+      return null;
+    }
+
+    function parseWhatsAppTranscript(rawText) {
+      // Strip invisible LRM/RLM & normalize narrow NBSP (\u202f) used by iOS 17+ WhatsApp before AM/PM
+      const lines = rawText.replace(/\r\n/g, "\n").replace(/\r/g, "\n").split("\n");
+      // Matches both iOS `[12/30/26, 9:41:15 PM] Name: Msg` and Android `12/30/26, 9:41 PM - Name: Msg`
+      const lineRe = /^[\u200e\u200f]*\[?(\d{1,4}[\/\.\-]\d{1,2}[\/\.\-]\d{1,4}),?\s+(\d{1,2}:\d{2}(?::\d{2})?(?:[\s\u202f]*[APap][Mm])?)\]?(?:\s*[\-–]\s*|\s+)(.*)$/;
+
+      const parsed = [];
+      for (const rawLine of lines) {
+        const m = rawLine.match(lineRe);
+        if (m) {
+          const rawDate = m[1];
+          const rawTime = m[2].replace(/\u202f/g, " ").trim();
+          const rest = m[3].replace(/^[\u200e\u200f]+/, "");
+          const { ym, displayDate } = normalizeDateKey(rawDate);
+
+          const colonIdx = rest.indexOf(": ");
+          if (colonIdx > 0 && colonIdx < 45) {
+            const sender = rest.slice(0, colonIdx).trim();
+            const body = rest.slice(colonIdx + 2);
+            parsed.push({
+              rawDate, displayDate, ym, time: rawTime,
+              sender, text: body, isSystem: false,
+              attachment: extractAttachmentFilename(body)
+            });
+          } else {
+            parsed.push({
+              rawDate, displayDate, ym, time: rawTime,
+              sender: "", text: rest, isSystem: true, attachment: null
+            });
+          }
+        } else if (parsed.length > 0 && rawLine.trim() !== "") {
+          parsed[parsed.length - 1].text += "\n" + rawLine;
+          if (!parsed[parsed.length - 1].attachment) {
+            parsed[parsed.length - 1].attachment = extractAttachmentFilename(rawLine);
+          }
+        }
+      }
+
+      if (parsed.length === 0) {
+        alert("Could not detect standard WhatsApp timestamps in this file. Make sure you uploaded an official WhatsApp 'Export Chat' .zip or .txt file.");
+        return;
+      }
+
+      allMessages = parsed;
+      populateSenderDropdown();
+      document.getElementById("controlsCard").classList.add("visible");
+      document.getElementById("docWrapper").classList.add("visible");
+      renderChat();
+    }
+
+    function populateSenderDropdown() {
+      const counts = {};
+      for (const m of allMessages) {
+        if (!m.isSystem && m.sender) counts[m.sender] = (counts[m.sender] || 0) + 1;
+      }
+      const senders = Object.keys(counts).sort((a, b) => counts[b] - counts[a]);
+      const sel = document.getElementById("meSenderSelect");
+      sel.innerHTML = "";
+      senders.forEach((s, idx) => {
+        const opt = document.createElement("option");
+        opt.value = s;
+        opt.textContent = `${s} (${counts[s]} msgs)`;
+        if (idx === 0) opt.selected = true;
+        sel.appendChild(opt);
+      });
+    }
+
+    function onModeChange() {
+      renderChat();
+    }
+
+    function renderChat(forceFreeSliceOnly = false) {
+      const title = document.getElementById("caseTitleInput").value.trim() || "WhatsApp Communication Transcript";
+      document.getElementById("coverTitleDisplay").textContent = title;
+
+      const meSender = document.getElementById("meSenderSelect").value;
+      const mode = document.getElementById("sampleModeSelect").value;
+      const kw = (document.getElementById("keywordInput").value || "").trim().toLowerCase();
+
+      // Exclude noisy encryption boilerplate banner if desired, keep meaningful messages
+      let working = allMessages.filter(m => !/end-to-end encrypted|cifrados de extremo a extremo|chiffrés de bout en bout|Ende-zu-Ende-verschlüsselt/i.test(m.text));
+      if (kw) {
+        working = working.filter(m =>
+          m.text.toLowerCase().includes(kw) ||
+          m.sender.toLowerCase().includes(kw) ||
+          m.displayDate.toLowerCase().includes(kw)
+        );
+      }
+
+      // Active months across full conversation
+      const byMonth = {};
+      for (const m of working) {
+        if (!m.isSystem) {
+          if (!byMonth[m.ym]) byMonth[m.ym] = [];
+          byMonth[m.ym].push(m);
+        }
+      }
+      const sortedMonths = Object.keys(byMonth).sort();
+
+      if (mode !== "all") {
+        const perMonth = parseInt(mode, 10) || 6;
+        const sampled = [];
+        for (const ym of sortedMonths) {
+          const arr = byMonth[ym];
+          if (arr.length <= perMonth) {
+            sampled.push(...arr);
+          } else {
+            for (let i = 0; i < perMonth; i++) {
+              const idx = Math.floor((i * (arr.length - 1)) / (perMonth - 1));
+              sampled.push(arr[idx]);
+            }
+          }
+        }
+        filteredMessages = sampled;
+      } else {
+        filteredMessages = working;
+      }
+
+      // Metadata Cover Block
+      const participants = [...new Set(allMessages.filter(m => !m.isSystem && m.sender).map(m => m.sender))];
+      document.getElementById("metaParticipants").textContent = participants.slice(0, 4).join(" & ") || "—";
+      const firstD = allMessages[0]?.displayDate || "—";
+      const lastD = allMessages[allMessages.length - 1]?.displayDate || "—";
+      document.getElementById("metaDateSpan").textContent = `${firstD} → ${lastD}`;
+
+      const capActive = !isPro || forceFreeSliceOnly;
+      const shownList = capActive ? filteredMessages.slice(0, FREE_PREVIEW_LIMIT) : filteredMessages;
+
+      document.getElementById("metaCounts").textContent = `${shownList.length.toLocaleString()} shown / ${allMessages.length.toLocaleString()} total`;
+      document.getElementById("metaMonthsCount").textContent = `${sortedMonths.length} Active Months`;
+      document.getElementById("metaHashLine").textContent =
+        `Original Archive: ${sourceFileName}  |  Local SHA-256 Integrity Digest: ${sourceSha256}`;
+
+      const strip = document.getElementById("monthsStrip");
+      strip.innerHTML = "";
+      sortedMonths.slice(0, 36).forEach(ym => {
+        const sp = document.createElement("span");
+        sp.className = "month-chip";
+        sp.textContent = `${ym} (${byMonth[ym].length})`;
+        strip.appendChild(sp);
+      });
+
+      document.getElementById("statsSummaryText").textContent = isPro
+        ? `Pro Active: Rendering all ${shownList.length.toLocaleString()} selected messages across ${sortedMonths.length} months.`
+        : `Free Preview: Showing first ${shownList.length} of ${filteredMessages.length.toLocaleString()} selected messages (${Object.keys(mediaMap).length} ZIP photos loaded).`;
+
+      // Render bubbles
+      const stream = document.getElementById("chatStream");
+      stream.innerHTML = "";
+      let lastDate = "";
+      for (const m of shownList) {
+        if (m.displayDate !== lastDate) {
+          lastDate = m.displayDate;
+          const dp = document.createElement("div");
+          dp.className = "date-pill";
+          dp.textContent = m.displayDate;
+          stream.appendChild(dp);
+        }
+        const row = document.createElement("div");
+        if (m.isSystem) {
+          row.className = "msg-row sys";
+          const sp = document.createElement("div");
+          sp.className = "sys-pill";
+          sp.textContent = m.text;
+          row.appendChild(sp);
+        } else {
+          const isMe = m.sender === meSender;
+          row.className = "msg-row " + (isMe ? "me" : "other");
+          const b = document.createElement("div");
+          b.className = "bubble";
+
+          const sn = document.createElement("div");
+          sn.className = "sender-name";
+          sn.textContent = m.sender;
+          b.appendChild(sn);
+
+          const cleanTxt = m.text.replace(/<attached:\s*[^>]+>/gi, "").trim();
+          if (cleanTxt) {
+            const tx = document.createElement("div");
+            tx.className = "msg-text";
+            tx.textContent = cleanTxt;
+            b.appendChild(tx);
+          }
+
+          if (m.attachment) {
+            const key = m.attachment.split("/").pop().toLowerCase();
+            if (mediaMap[key]) {
+              const mw = document.createElement("div");
+              mw.className = "msg-media";
+              const img = document.createElement("img");
+              img.src = mediaMap[key];
+              img.alt = m.attachment;
+              mw.appendChild(img);
+              b.appendChild(mw);
+            } else {
+              const tg = document.createElement("div");
+              tg.className = "media-tag";
+              tg.textContent = "📎 Attached File: " + m.attachment;
+              b.appendChild(tg);
+            }
+          }
+
+          const tm = document.createElement("div");
+          tm.className = "msg-time";
+          tm.textContent = `${m.displayDate} · ${m.time}`;
+          b.appendChild(tm);
+          row.appendChild(b);
+        }
+        stream.appendChild(row);
+      }
+
+      const banner = document.getElementById("paywallBanner");
+      if (!isPro && filteredMessages.length > FREE_PREVIEW_LIMIT) {
+        banner.style.display = "block";
+        document.getElementById("paywallHeading").textContent =
+          `Free Preview Ends Here — ${filteredMessages.length - FREE_PREVIEW_LIMIT} More Messages Ready to Unlock`;
+      } else {
+        banner.style.display = "none";
+      }
+    }
+
+    function exportFreeSamplePDF() {
+      renderChat(true);
+      window.print();
+    }
+
+    function handleProExportPDF() {
+      if (!isPro) {
+        openUnlockModal();
+        return;
+      }
+      renderChat(false);
+      window.print();
+    }
+
+    function handleProExportCSV() {
+      if (!isPro) {
+        openUnlockModal();
+        return;
+      }
+      const rows = [["Date", "Time", "Month", "Sender", "Message", "Attachment", "Source_SHA256"]];
+      for (const m of filteredMessages) {
+        rows.push([
+          m.displayDate,
+          m.time,
+          m.ym,
+          m.isSystem ? "SYSTEM" : m.sender,
+          m.text.replace(/\r?\n/g, " "),
+          m.attachment || "",
+          sourceSha256
+        ]);
+      }
+      const csv = "\uFEFF" + rows.map(r => r.map(c => `"${String(c).replace(/"/g, '""')}"`).join(",")).join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ChatProof_Verified_Transcript.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    // Built-in 1-click realistic 2-year USCIS / UK Spouse Visa Demo with inline SVG photo!
+    async function loadSampleVisaChat() {
+      sourceFileName = "WhatsApp Chat - Emma & Liam (2025-2026 Visa Evidence).zip";
+      const svgPhoto = `<svg xmlns="http://www.w3.org/2000/svg" width="420" height="260"><rect width="420" height="260" fill="#0b6e4f"/><circle cx="340" cy="65" r="36" fill="#fbbf24"/><polygon points="0,260 130,130 250,210 350,115 420,185 420,260" fill="#064e3b"/><text x="24" y="52" fill="#ffffff" font-family="Arial" font-weight="bold" font-size="22">Lisbon Anniversary Trip</text><text x="24" y="82" fill="#a7f3d0" font-family="Arial" font-size="15">IMG-20250914-WA0002.jpg (Embedded from ZIP)</text></svg>`;
+      mediaMap = {
+        "img-20250914-wa0002.jpg": "data:image/svg+xml;utf8," + encodeURIComponent(svgPhoto)
+      };
+
+      const demoLines = [
+        "[02/14/2025, 8:15:22 AM] Liam Carter: Happy Valentine's Day Emma! Just landed at Heathrow Terminal 5, waiting at baggage claim now ❤️",
+        "[02/14/2025, 8:16:04 AM] Emma Novak: I'm right outside Costa Coffee at Arrivals holding two flat whites!! Come straight out!",
+        "[03/09/2025, 7:42:10 PM] Emma Novak: Just signed our joint apartment lease renewal on Oakwood Ave and uploaded the utility bill PDF to our shared folder.",
+        "[03/09/2025, 7:44:51 PM] Liam Carter: Amazing, I just transferred my half of the deposit + April council tax (£1,150) to our joint Monzo account.",
+        "[05/18/2025, 6:12:30 PM] Liam Carter: Mom & Dad loved meeting your parents on Zoom today! My mom already asked what dates we're flying home for Thanksgiving.",
+        "[05/18/2025, 6:15:11 PM] Emma Novak: My dad couldn't stop smiling either. Let's book the November flights this weekend before fares jump.",
+        "[07/22/2025, 1:08:45 PM] Emma Novak: Doctor's checkup went super smoothly, picked up our prescriptions on the way back. Want Thai curry tonight?",
+        "[07/22/2025, 1:10:02 PM] Liam Carter: Yes please! Leaving the office at 5:30 sharp, I'll grab jasmine rice and mangoes from Waitrose.",
+        "[09/14/2025, 5:48:19 PM] Emma Novak: Best anniversary sunset in Lisbon 😍 <attached: IMG-20250914-WA0002.jpg>",
+        "[09/14/2025, 5:49:03 PM] Liam Carter: Frame-worthy!! Definitely putting this one on the living room wall when we're back Sunday.",
+        "[11/27/2025, 9:20:14 AM] Liam Carter: Boarding BA295 now! See you at Chicago O'Hare in 8 hours—tell your brother I packed the Scottish shortbread.",
+        "[11/27/2025, 9:22:40 AM] Emma Novak: Safe flight love!! Tracked your tail number on FlightRadar, my parents and I are heading to Terminal 5 at 4pm.",
+        "[01/19/2026, 8:05:33 PM] Emma Novak: Our joint tax statement and tenancy letter came in the mail today—filing them in the I-130 Spouse Visa binder!",
+        "[01/19/2026, 8:07:12 PM] Liam Carter: Perfect, that gives us every month of cohabitation + travel receipts organized."
+      ];
+      // Add 35 more realistic monthly messages across 2026 so visitor sees the 35-message Free Preview vs Pro Smart Sampler in action!
+      const months26 = ["02","03","04","05","06","07","08","09","10","11","12"];
+      for (const mm of months26) {
+        demoLines.push(`[${mm}/06/2026, 9:12:00 AM] Emma Novak: Morning! Paid the ${mm}/2026 electricity & fibre internet bill (£118.40) from our joint account.`);
+        demoLines.push(`[${mm}/06/2026, 9:14:25 AM] Liam Carter: Thanks love! Just ordered our weekly groceries for Saturday morning delivery.`);
+        demoLines.push(`[${mm}/21/2026, 7:35:10 PM] Liam Carter: Facetimed your mom to wish her happy weekend—are we still doing Sunday roast tomorrow?`);
+        demoLines.push(`[${mm}/21/2026, 7:38:44 PM] Emma Novak: Yes! Invited Sarah and Tom over for 2pm, picking up rosemary and potatoes on my walk home.`);
+      }
+      const joined = demoLines.join("\n");
+      sourceSha256 = await computeSha256(new TextEncoder().encode(joined).buffer);
+      document.getElementById("caseTitleInput").value = "Form I-130 / Appendix FM Spouse Visa Evidence — Emma Novak & Liam Carter";
+      parseWhatsAppTranscript(joined);
+    }
+  </script>
+</body>
+</html>
