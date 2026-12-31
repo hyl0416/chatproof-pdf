@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://hyl0416.github.io/chatproof-pdf/sitemap.xml
